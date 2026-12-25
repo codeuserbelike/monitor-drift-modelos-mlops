@@ -1,0 +1,683 @@
+{
+  "entity": "Banco Andino Digital",
+  "framework": "SR 11-7 Banking Model Risk Management (MRM)",
+  "seed": 42,
+  "total_records": 12000,
+  "approval_pd_cutoff": 0.2,
+  "thresholds": {
+    "psi_watch": 0.1,
+    "psi_critical": 0.25,
+    "ks_alpha": 0.001
+  },
+  "baseline": {
+    "cohort": "M0_ref",
+    "period": "2025-07",
+    "n_train": 2600,
+    "n_ref": 1400,
+    "performance": {
+      "roc_auc": 0.859595,
+      "pr_auc": 0.601433,
+      "brier_score": 0.099263,
+      "banking_ks": 0.568067,
+      "observed_default_rate": 0.169286,
+      "predicted_mean_pd": 0.158757,
+      "predicted_approval_rate": 0.742857,
+      "predicted_high_risk_rate": 0.257143
+    },
+    "score_psi": 0.0,
+    "overall_status": "OK",
+    "governance_action": "LINEA_BASE_VALIDADA"
+  },
+  "monthly_monitoring": {
+    "M1": {
+      "cohort": "M1",
+      "period": "2025-08",
+      "n_samples": 1600,
+      "performance": {
+        "roc_auc": 0.847501,
+        "pr_auc": 0.54594,
+        "brier_score": 0.090569,
+        "banking_ks": 0.53846,
+        "observed_default_rate": 0.144375,
+        "predicted_mean_pd": 0.159003,
+        "predicted_approval_rate": 0.74125,
+        "predicted_high_risk_rate": 0.25875
+      },
+      "score_drift": {
+        "psi": 0.014671,
+        "ks_statistic": 0.020446,
+        "ks_p_value": 0.9064452186086649,
+        "ks_drift_detected": false,
+        "js_divergence": 0.004364,
+        "status": "OK"
+      },
+      "feature_drift": {
+        "features": {
+          "ingreso_mensual_cop": {
+            "type": "numeric",
+            "psi": 0.023595,
+            "ks_statistic": 0.034821,
+            "ks_p_value": 0.3173602426159612,
+            "ks_drift_detected": false,
+            "js_divergence": 0.003604,
+            "ref_mean": 4516332.7021,
+            "cur_mean": 4445859.6662,
+            "status": "OK"
+          },
+          "utilizacion_cupo": {
+            "type": "numeric",
+            "psi": 0.010085,
+            "ks_statistic": 0.027143,
+            "ks_p_value": 0.6297205075928303,
+            "ks_drift_detected": false,
+            "js_divergence": 0.004023,
+            "ref_mean": 0.3798,
+            "cur_mean": 0.3772,
+            "status": "OK"
+          },
+          "ratio_endeudamiento": {
+            "type": "numeric",
+            "psi": 0.009415,
+            "ks_statistic": 0.023393,
+            "ks_p_value": 0.7981838283043432,
+            "ks_drift_detected": false,
+            "js_divergence": 0.004155,
+            "ref_mean": 0.3105,
+            "cur_mean": 0.3073,
+            "status": "OK"
+          },
+          "antiguedad_meses": {
+            "type": "numeric",
+            "psi": 0.010112,
+            "ks_statistic": 0.029196,
+            "ks_p_value": 0.5366665788480073,
+            "ks_drift_detected": false,
+            "js_divergence": 0.006354,
+            "ref_mean": 51.405,
+            "cur_mean": 51.4242,
+            "status": "OK"
+          },
+          "tasa_referencia_ea": {
+            "type": "numeric",
+            "psi": 0.009596,
+            "ks_statistic": 0.034821,
+            "ks_p_value": 0.3173602426159612,
+            "ks_drift_detected": false,
+            "js_divergence": 0.003456,
+            "ref_mean": 14.6474,
+            "cur_mean": 14.5669,
+            "status": "OK"
+          },
+          "consultas_bureau_90d": {
+            "type": "numeric",
+            "psi": 0.000707,
+            "ks_statistic": 0.009107,
+            "ks_p_value": 0.9999999392955515,
+            "ks_drift_detected": false,
+            "js_divergence": 0.000454,
+            "ref_mean": 1.3807,
+            "cur_mean": 1.3862,
+            "status": "OK"
+          },
+          "canal_origen": {
+            "type": "categorical",
+            "psi": 0.007294,
+            "chi2_statistic": 5.41566,
+            "chi2_p_value": 0.14377103410161596,
+            "chi2_drift_detected": false,
+            "status": "OK"
+          },
+          "segmento_cliente": {
+            "type": "categorical",
+            "psi": 0.004195,
+            "chi2_statistic": 3.132451,
+            "chi2_p_value": 0.37165128492751826,
+            "chi2_drift_detected": false,
+            "status": "OK"
+          }
+        },
+        "max_feature_psi": 0.023595,
+        "mean_feature_psi": 0.009375,
+        "top_drifted_feature": "ingreso_mensual_cop",
+        "n_critical_features": 0,
+        "n_watch_features": 0,
+        "feature_drift_status": "OK",
+        "governance_action": "OPERACION_ESTABLE"
+      },
+      "governing_psi": 0.023595,
+      "overall_status": "OK",
+      "governance_action": "OPERACION_ESTABLE",
+      "auc_decay_vs_ref": -0.012094,
+      "brier_increase_vs_ref": -0.008694
+    },
+    "M2": {
+      "cohort": "M2",
+      "period": "2025-09",
+      "n_samples": 1600,
+      "performance": {
+        "roc_auc": 0.84441,
+        "pr_auc": 0.612197,
+        "brier_score": 0.107083,
+        "banking_ks": 0.545163,
+        "observed_default_rate": 0.185625,
+        "predicted_mean_pd": 0.175107,
+        "predicted_approval_rate": 0.6925,
+        "predicted_high_risk_rate": 0.3075
+      },
+      "score_drift": {
+        "psi": 0.034951,
+        "ks_statistic": 0.083482,
+        "ks_p_value": 5.6228644267783e-05,
+        "ks_drift_detected": true,
+        "js_divergence": 0.007577,
+        "status": "OK"
+      },
+      "feature_drift": {
+        "features": {
+          "ingreso_mensual_cop": {
+            "type": "numeric",
+            "psi": 0.020552,
+            "ks_statistic": 0.044643,
+            "ks_p_value": 0.09857616372540251,
+            "ks_drift_detected": false,
+            "js_divergence": 0.00513,
+            "ref_mean": 4516332.7021,
+            "cur_mean": 4481855.6662,
+            "status": "OK"
+          },
+          "utilizacion_cupo": {
+            "type": "numeric",
+            "psi": 0.008667,
+            "ks_statistic": 0.03625,
+            "ks_p_value": 0.272820340697622,
+            "ks_drift_detected": false,
+            "js_divergence": 0.005635,
+            "ref_mean": 0.3798,
+            "cur_mean": 0.3854,
+            "status": "OK"
+          },
+          "ratio_endeudamiento": {
+            "type": "numeric",
+            "psi": 0.019923,
+            "ks_statistic": 0.054643,
+            "ks_p_value": 0.022197724975517592,
+            "ks_drift_detected": false,
+            "js_divergence": 0.004448,
+            "ref_mean": 0.3105,
+            "cur_mean": 0.319,
+            "status": "OK"
+          },
+          "antiguedad_meses": {
+            "type": "numeric",
+            "psi": 0.01647,
+            "ks_statistic": 0.025625,
+            "ks_p_value": 0.6995505337366908,
+            "ks_drift_detected": false,
+            "js_divergence": 0.005725,
+            "ref_mean": 51.405,
+            "cur_mean": 50.2954,
+            "status": "OK"
+          },
+          "tasa_referencia_ea": {
+            "type": "numeric",
+            "psi": 0.009471,
+            "ks_statistic": 0.038482,
+            "ks_p_value": 0.2125842486299812,
+            "ks_drift_detected": false,
+            "js_divergence": 0.005988,
+            "ref_mean": 14.6474,
+            "cur_mean": 14.7469,
+            "status": "OK"
+          },
+          "consultas_bureau_90d": {
+            "type": "numeric",
+            "psi": 0.002535,
+            "ks_statistic": 0.021607,
+            "ks_p_value": 0.8679766196430555,
+            "ks_drift_detected": false,
+            "js_divergence": 0.001247,
+            "ref_mean": 1.3807,
+            "cur_mean": 1.435,
+            "status": "OK"
+          },
+          "canal_origen": {
+            "type": "categorical",
+            "psi": 0.008175,
+            "chi2_statistic": 6.082496,
+            "chi2_p_value": 0.10766489404645141,
+            "chi2_drift_detected": false,
+            "status": "OK"
+          },
+          "segmento_cliente": {
+            "type": "categorical",
+            "psi": 0.006415,
+            "chi2_statistic": 4.793631,
+            "chi2_p_value": 0.18754737939739732,
+            "chi2_drift_detected": false,
+            "status": "OK"
+          }
+        },
+        "max_feature_psi": 0.020552,
+        "mean_feature_psi": 0.011526,
+        "top_drifted_feature": "ingreso_mensual_cop",
+        "n_critical_features": 0,
+        "n_watch_features": 0,
+        "feature_drift_status": "OK",
+        "governance_action": "OPERACION_ESTABLE"
+      },
+      "governing_psi": 0.034951,
+      "overall_status": "OK",
+      "governance_action": "OPERACION_ESTABLE",
+      "auc_decay_vs_ref": -0.015185,
+      "brier_increase_vs_ref": 0.00782
+    },
+    "M3": {
+      "cohort": "M3",
+      "period": "2025-10",
+      "n_samples": 1600,
+      "performance": {
+        "roc_auc": 0.811937,
+        "pr_auc": 0.631923,
+        "brier_score": 0.161624,
+        "banking_ks": 0.49847,
+        "observed_default_rate": 0.298125,
+        "predicted_mean_pd": 0.242818,
+        "predicted_approval_rate": 0.56875,
+        "predicted_high_risk_rate": 0.43125
+      },
+      "score_drift": {
+        "psi": 0.199228,
+        "ks_statistic": 0.206071,
+        "ks_p_value": 3.1827202020415024e-28,
+        "ks_drift_detected": true,
+        "js_divergence": 0.037163,
+        "status": "WATCH"
+      },
+      "feature_drift": {
+        "features": {
+          "ingreso_mensual_cop": {
+            "type": "numeric",
+            "psi": 0.038758,
+            "ks_statistic": 0.063839,
+            "ks_p_value": 0.004325419286220393,
+            "ks_drift_detected": false,
+            "js_divergence": 0.005962,
+            "ref_mean": 4516332.7021,
+            "cur_mean": 4294893.4938,
+            "status": "OK"
+          },
+          "utilizacion_cupo": {
+            "type": "numeric",
+            "psi": 0.125723,
+            "ks_statistic": 0.15125,
+            "ks_p_value": 2.3041684686011303e-15,
+            "ks_drift_detected": true,
+            "js_divergence": 0.023067,
+            "ref_mean": 0.3798,
+            "cur_mean": 0.435,
+            "status": "WATCH"
+          },
+          "ratio_endeudamiento": {
+            "type": "numeric",
+            "psi": 0.037687,
+            "ks_statistic": 0.086875,
+            "ks_p_value": 2.361546935469236e-05,
+            "ks_drift_detected": true,
+            "js_divergence": 0.008204,
+            "ref_mean": 0.3105,
+            "cur_mean": 0.3285,
+            "status": "OK"
+          },
+          "antiguedad_meses": {
+            "type": "numeric",
+            "psi": 0.018144,
+            "ks_statistic": 0.041786,
+            "ks_p_value": 0.14282389832045658,
+            "ks_drift_detected": false,
+            "js_divergence": 0.006093,
+            "ref_mean": 51.405,
+            "cur_mean": 49.2773,
+            "status": "OK"
+          },
+          "tasa_referencia_ea": {
+            "type": "numeric",
+            "psi": 0.132918,
+            "ks_statistic": 0.166696,
+            "ks_p_value": 1.3995868368953178e-18,
+            "ks_drift_detected": true,
+            "js_divergence": 0.028847,
+            "ref_mean": 14.6474,
+            "cur_mean": 15.1929,
+            "status": "WATCH"
+          },
+          "consultas_bureau_90d": {
+            "type": "numeric",
+            "psi": 0.012408,
+            "ks_statistic": 0.04,
+            "ks_p_value": 0.17781908937382865,
+            "ks_drift_detected": false,
+            "js_divergence": 0.002854,
+            "ref_mean": 1.3807,
+            "cur_mean": 1.4963,
+            "status": "OK"
+          },
+          "canal_origen": {
+            "type": "categorical",
+            "psi": 0.05974,
+            "chi2_statistic": 43.150684,
+            "chi2_p_value": 2.2862193259789668e-09,
+            "chi2_drift_detected": true,
+            "status": "OK"
+          },
+          "segmento_cliente": {
+            "type": "categorical",
+            "psi": 0.009388,
+            "chi2_statistic": 6.979169,
+            "chi2_p_value": 0.07256468474184406,
+            "chi2_drift_detected": false,
+            "status": "OK"
+          }
+        },
+        "max_feature_psi": 0.132918,
+        "mean_feature_psi": 0.054346,
+        "top_drifted_feature": "tasa_referencia_ea",
+        "n_critical_features": 0,
+        "n_watch_features": 2,
+        "feature_drift_status": "WATCH",
+        "governance_action": "VIGILANCIA_REFORZADA"
+      },
+      "governing_psi": 0.199228,
+      "overall_status": "WATCH",
+      "governance_action": "VIGILANCIA_REFORZADA",
+      "auc_decay_vs_ref": -0.047658,
+      "brier_increase_vs_ref": 0.062361
+    },
+    "M4": {
+      "cohort": "M4",
+      "period": "2025-11",
+      "n_samples": 1600,
+      "performance": {
+        "roc_auc": 0.591295,
+        "pr_auc": 0.541118,
+        "brier_score": 0.278047,
+        "banking_ks": 0.144725,
+        "observed_default_rate": 0.441875,
+        "predicted_mean_pd": 0.458766,
+        "predicted_approval_rate": 0.23375,
+        "predicted_high_risk_rate": 0.76625
+      },
+      "score_drift": {
+        "psi": 1.644004,
+        "ks_statistic": 0.518571,
+        "ks_p_value": 9.191769864697616e-184,
+        "ks_drift_detected": true,
+        "js_divergence": 0.270357,
+        "status": "CRITICAL"
+      },
+      "feature_drift": {
+        "features": {
+          "ingreso_mensual_cop": {
+            "type": "numeric",
+            "psi": 0.223282,
+            "ks_statistic": 0.209554,
+            "ks_p_value": 3.5435208047124135e-29,
+            "ks_drift_detected": true,
+            "js_divergence": 0.03724,
+            "ref_mean": 4516332.7021,
+            "cur_mean": 3676046.45,
+            "status": "WATCH"
+          },
+          "utilizacion_cupo": {
+            "type": "numeric",
+            "psi": 0.519264,
+            "ks_statistic": 0.291339,
+            "ks_p_value": 2.330259207952218e-56,
+            "ks_drift_detected": true,
+            "js_divergence": 0.092341,
+            "ref_mean": 0.3798,
+            "cur_mean": 0.5,
+            "status": "CRITICAL"
+          },
+          "ratio_endeudamiento": {
+            "type": "numeric",
+            "psi": 0.447924,
+            "ks_statistic": 0.279821,
+            "ks_p_value": 5.736096054380491e-52,
+            "ks_drift_detected": true,
+            "js_divergence": 0.079877,
+            "ref_mean": 0.3105,
+            "cur_mean": 0.3885,
+            "status": "CRITICAL"
+          },
+          "antiguedad_meses": {
+            "type": "numeric",
+            "psi": 0.226555,
+            "ks_statistic": 0.196161,
+            "ks_p_value": 1.3378826069437342e-25,
+            "ks_drift_detected": true,
+            "js_divergence": 0.041685,
+            "ref_mean": 51.405,
+            "cur_mean": 38.669,
+            "status": "WATCH"
+          },
+          "tasa_referencia_ea": {
+            "type": "numeric",
+            "psi": 0.65269,
+            "ks_statistic": 0.340982,
+            "ks_p_value": 1.8661387070736114e-77,
+            "ks_drift_detected": true,
+            "js_divergence": 0.119441,
+            "ref_mean": 14.6474,
+            "cur_mean": 15.9587,
+            "status": "CRITICAL"
+          },
+          "consultas_bureau_90d": {
+            "type": "numeric",
+            "psi": 0.306151,
+            "ks_statistic": 0.232232,
+            "ks_p_value": 8.646139077722896e-36,
+            "ks_drift_detected": true,
+            "js_divergence": 0.056692,
+            "ref_mean": 1.3807,
+            "cur_mean": 2.1269,
+            "status": "CRITICAL"
+          },
+          "canal_origen": {
+            "type": "categorical",
+            "psi": 0.450065,
+            "chi2_statistic": 299.136988,
+            "chi2_p_value": 1.5294955268018708e-64,
+            "chi2_drift_detected": true,
+            "status": "CRITICAL"
+          },
+          "segmento_cliente": {
+            "type": "categorical",
+            "psi": 0.126702,
+            "chi2_statistic": 93.533663,
+            "chi2_p_value": 3.8143280245287363e-20,
+            "chi2_drift_detected": true,
+            "status": "WATCH"
+          }
+        },
+        "max_feature_psi": 0.65269,
+        "mean_feature_psi": 0.369079,
+        "top_drifted_feature": "tasa_referencia_ea",
+        "n_critical_features": 5,
+        "n_watch_features": 3,
+        "feature_drift_status": "CRITICAL",
+        "governance_action": "CRITICAL / RETRAIN_REQUIRED"
+      },
+      "governing_psi": 1.644004,
+      "overall_status": "CRITICAL",
+      "governance_action": "CRITICAL / RETRAIN_REQUIRED",
+      "auc_decay_vs_ref": -0.2683,
+      "brier_increase_vs_ref": 0.178784
+    },
+    "M5": {
+      "cohort": "M5",
+      "period": "2025-12",
+      "n_samples": 1600,
+      "performance": {
+        "roc_auc": 0.599904,
+        "pr_auc": 0.607692,
+        "brier_score": 0.277596,
+        "banking_ks": 0.148292,
+        "observed_default_rate": 0.49875,
+        "predicted_mean_pd": 0.559235,
+        "predicted_approval_rate": 0.125,
+        "predicted_high_risk_rate": 0.875
+      },
+      "score_drift": {
+        "psi": 2.637594,
+        "ks_statistic": 0.630714,
+        "ks_p_value": 3.5097252022258786e-279,
+        "ks_drift_detected": true,
+        "js_divergence": 0.407981,
+        "status": "CRITICAL"
+      },
+      "feature_drift": {
+        "features": {
+          "ingreso_mensual_cop": {
+            "type": "numeric",
+            "psi": 0.311383,
+            "ks_statistic": 0.249464,
+            "ks_p_value": 2.762406071961283e-41,
+            "ks_drift_detected": true,
+            "js_divergence": 0.056588,
+            "ref_mean": 4516332.7021,
+            "cur_mean": 3448312.8844,
+            "status": "CRITICAL"
+          },
+          "utilizacion_cupo": {
+            "type": "numeric",
+            "psi": 0.823082,
+            "ks_statistic": 0.366696,
+            "ks_p_value": 8.499207057204288e-90,
+            "ks_drift_detected": true,
+            "js_divergence": 0.145955,
+            "ref_mean": 0.3798,
+            "cur_mean": 0.5355,
+            "status": "CRITICAL"
+          },
+          "ratio_endeudamiento": {
+            "type": "numeric",
+            "psi": 0.680076,
+            "ks_statistic": 0.351607,
+            "ks_p_value": 1.9510181736665502e-82,
+            "ks_drift_detected": true,
+            "js_divergence": 0.122255,
+            "ref_mean": 0.3105,
+            "cur_mean": 0.4102,
+            "status": "CRITICAL"
+          },
+          "antiguedad_meses": {
+            "type": "numeric",
+            "psi": 0.491082,
+            "ks_statistic": 0.279911,
+            "ks_p_value": 5.3124592463442165e-52,
+            "ks_drift_detected": true,
+            "js_divergence": 0.086953,
+            "ref_mean": 51.405,
+            "cur_mean": 33.4207,
+            "status": "CRITICAL"
+          },
+          "tasa_referencia_ea": {
+            "type": "numeric",
+            "psi": 0.858792,
+            "ks_statistic": 0.39375,
+            "ks_p_value": 7.495124825064247e-104,
+            "ks_drift_detected": true,
+            "js_divergence": 0.156732,
+            "ref_mean": 14.6474,
+            "cur_mean": 16.1572,
+            "status": "CRITICAL"
+          },
+          "consultas_bureau_90d": {
+            "type": "numeric",
+            "psi": 0.554333,
+            "ks_statistic": 0.308482,
+            "ks_p_value": 3.0412933660300604e-63,
+            "ks_drift_detected": true,
+            "js_divergence": 0.100988,
+            "ref_mean": 1.3807,
+            "cur_mean": 2.41,
+            "status": "CRITICAL"
+          },
+          "canal_origen": {
+            "type": "categorical",
+            "psi": 0.666636,
+            "chi2_statistic": 430.29274,
+            "chi2_p_value": 6.0666165105763735e-93,
+            "chi2_drift_detected": true,
+            "status": "CRITICAL"
+          },
+          "segmento_cliente": {
+            "type": "categorical",
+            "psi": 0.180795,
+            "chi2_statistic": 132.753483,
+            "chi2_p_value": 1.3792586199650064e-28,
+            "chi2_drift_detected": true,
+            "status": "WATCH"
+          }
+        },
+        "max_feature_psi": 0.858792,
+        "mean_feature_psi": 0.570772,
+        "top_drifted_feature": "tasa_referencia_ea",
+        "n_critical_features": 7,
+        "n_watch_features": 1,
+        "feature_drift_status": "CRITICAL",
+        "governance_action": "CRITICAL / RETRAIN_REQUIRED"
+      },
+      "governing_psi": 2.637594,
+      "overall_status": "CRITICAL",
+      "governance_action": "CRITICAL / RETRAIN_REQUIRED",
+      "auc_decay_vs_ref": -0.259691,
+      "brier_increase_vs_ref": 0.178333
+    }
+  },
+  "retraining": {
+    "trigger_cohort": "M4",
+    "retrain_window_cohorts": [
+      "M4",
+      "M5_retrain"
+    ],
+    "n_retrain_samples": 2400,
+    "n_eval_samples": 800,
+    "champion_on_m5_eval": {
+      "roc_auc": 0.59746,
+      "pr_auc": 0.607307,
+      "brier_score": 0.278329,
+      "banking_ks": 0.154495,
+      "observed_default_rate": 0.49875,
+      "predicted_mean_pd": 0.555454,
+      "predicted_approval_rate": 0.12375,
+      "predicted_high_risk_rate": 0.87625
+    },
+    "challenger_on_m5_eval": {
+      "roc_auc": 0.889206,
+      "pr_auc": 0.898524,
+      "brier_score": 0.135288,
+      "banking_ks": 0.614748,
+      "observed_default_rate": 0.49875,
+      "predicted_mean_pd": 0.494417,
+      "predicted_approval_rate": 0.27375,
+      "predicted_high_risk_rate": 0.72625
+    },
+    "delta_roc_auc": 0.291746,
+    "delta_pr_auc": 0.291217,
+    "delta_brier_score": -0.143041,
+    "delta_banking_ks": 0.460253,
+    "promote_challenger": true,
+    "decision": "PROMOVER_CHALLENGER_A_PRODUCCION"
+  },
+  "alerts": {
+    "watch_cohorts": [
+      "M3"
+    ],
+    "critical_cohorts": [
+      "M4",
+      "M5"
+    ],
+    "has_critical_drift": true
+  }
+}
